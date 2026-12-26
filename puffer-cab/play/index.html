@@ -95,6 +95,9 @@ body {
 @media (orientation: portrait) and (pointer: coarse) {
 	#turn { display: block; position: absolute; left: 0; right: 0; bottom: 6%; z-index: 2; pointer-events: none; text-align: center; color: #ffd23f; font: 700 18px system-ui, sans-serif; text-shadow: 0 2px 0 #1c1740; animation: gone 1s 9s forwards; }
 }
+#load { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-60%); text-align: center; color: #ffd23f; font: 700 22px system-ui, sans-serif; }
+#load img { display: block; width: 128px; height: 128px; margin: 0 auto 18px; image-rendering: pixelated; }
+#status-progress { accent-color: #ffd23f; }
 </style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -112,6 +115,7 @@ body {
 		<p id="turn">Turn your phone sideways for a bigger picture.</p>
 		<div id="status">
 			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
+			<div id="load"><img src="../../icon.png" alt="">Loading Puffer Cab</div>
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>

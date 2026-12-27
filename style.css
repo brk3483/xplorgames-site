@@ -45,7 +45,7 @@ nav a:hover,footer a:hover{text-decoration:underline}
 h1,h2,.brand{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:600;line-height:1.1;text-wrap:balance}
 .brand{font-size:26px;color:var(--gold)}
 h1{font-size:clamp(32px,5vw,50px);margin:0 0 18px}h2{font-size:clamp(27px,3.4vw,36px);margin:0 0 14px}
-.hero{background:#22215c}.hero img{width:100%;image-rendering:pixelated;max-height:74vh;object-fit:cover;object-position:50% 70%}
+.hero{background:#22215c}.hero img{width:100%;max-height:74vh;object-fit:cover;object-position:50% 70%}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.band>*{max-width:68ch}.band h1{max-width:20ch}
 .soon{color:#ffc4a0;font-weight:700}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;padding:0 max(5vw,16px) 24px}
@@ -61,7 +61,7 @@ figure{margin:0}figcaption{padding-top:10px}
 h1,h2,h3{font-variant-ligatures:none}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;padding:0 max(5vw,16px) clamp(40px,5vw,72px)}
 .products h2{margin:22px 0 10px}.products p{margin:0 0 12px;max-width:52ch}
-.pic{display:block;aspect-ratio:1024/500;overflow:hidden;background:#22215c}.pic img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.pic{display:block;aspect-ratio:1024/500;overflow:hidden;background:#22215c}.pic img{width:100%;height:100%;object-fit:cover}
 .word{display:grid;place-items:center;background:#f6f0ff;color:#1c1740;text-decoration:none;font-weight:700;font-size:clamp(44px,7vw,84px);letter-spacing:-.03em}
 .go{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 12px}

@@ -121,7 +121,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","mainPack":"data.wasm","experimentalVK":false,"fileSizes":{"data.wasm":7469044,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","mainPack":"data.wasm","experimentalVK":false,"fileSizes":{"data.wasm":7487444,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -209,6 +209,19 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
+		window.loadFailed = (err) => {
+			if (!initializing) {
+				return;
+			}
+			displayFailureNotice(err);
+			setStatusNotice('The game did not arrive whole. Is this device on the internet?');
+			const again = document.createElement('button');
+			again.textContent = 'TRY AGAIN';
+			again.style.cssText = 'font: bold 18px sans-serif; margin: 14px; padding: 12px 26px; border: 0; border-radius: 10px; background: #ffd166; color: #201b48; cursor: pointer';
+			again.onclick = () => window.location.reload();
+			statusNotice.appendChild(again);
+			again.focus();
+		};
 		engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
@@ -221,7 +234,7 @@ const engine = new Engine(GODOT_CONFIG);
 			},
 		}).then(() => {
 			setStatusMode('hidden');
-		}, displayFailureNotice);
+		}, window.loadFailed);
 	}
 }());
 		</script>

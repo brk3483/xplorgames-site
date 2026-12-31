@@ -109,10 +109,17 @@ const Features = {
 	},
 };
 
-const Preloader = /** @constructor */ function () { // eslint-disable-line no-unused-vars
+const Preloader = /** @constructor */ function () {
+	function inTime(promise) {
+		let clock;
+		return Promise.race([promise, new Promise(function (_, reject) {
+			clock = setTimeout(function () { reject(new Error('Nothing came any more')); }, window.loadPatience || 20000);
+		})]).finally(function () { clearTimeout(clock); });
+	}
+ // eslint-disable-line no-unused-vars
 	function getTrackedResponse(response, load_status) {
 		function onloadprogress(reader, controller) {
-			return reader.read().then(function (result) {
+			return inTime(reader.read()).then(function (result) {
 				if (load_status.done) {
 					return Promise.resolve();
 				}
@@ -132,6 +139,9 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			start: function (controller) {
 				onloadprogress(reader, controller).then(function () {
 					controller.close();
+				}, function (err) {
+					controller.error(err);
+					reader.cancel().catch(function () {});
 				});
 			},
 		}), { headers: response.headers });
@@ -143,7 +153,7 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			loaded: 0,
 			done: false,
 		};
-		return fetch(file).then(function (response) {
+		return inTime(fetch(file)).then(function (response) {
 			if (!response.ok) {
 				return Promise.reject(new Error(`Failed loading file '${file}'`));
 			}
@@ -565,7 +575,7 @@ const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-
 					onSuccess(result['instance'], result['module']);
 				}
 				if (typeof (WebAssembly.instantiateStreaming) !== 'undefined') {
-					WebAssembly.instantiateStreaming(Promise.resolve(r), imports).then(done);
+					WebAssembly.instantiateStreaming(Promise.resolve(r), imports).then(done, window.loadFailed);
 				} else {
 					r.arrayBuffer().then(function (buffer) {
 						WebAssembly.instantiate(buffer, imports).then(done);
@@ -697,6 +707,7 @@ const Engine = (function () {
 			loadPath = basePath;
 			loadPromise = preloader.loadPromise(`${loadPath}.wasm`, size, true);
 			requestAnimationFrame(preloader.animateProgress);
+			loadPromise.catch(window.loadFailed);
 		}
 		return loadPromise;
 	};
